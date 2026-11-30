@@ -87,12 +87,12 @@ const TEX = {
 
 const PAINT_DIR = 'image/';
 const PAINTINGS = [
-  '1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg'.
+  '1.jpeg', '2.jpeg', '3.jpeg'.
 ].map(f => PAINT_DIR + f);
 
 const SFX = {
   nope: 'nope.mp3', open: 'open.mp3', close: 'close.mp3', it: 'it.mp3', void: 'vod.mp3',
-  pickup: 'open.mp3',      
+  pickup: 'oen.mp3',      
   button: 'open.mp3',       
   crate: 'close.mp3'        
 };
@@ -103,7 +103,7 @@ const TOUCH_SENS = 0.007;
 const MUSIC_VOL = 0.9;
 
 const START_TIME = 120;
-const TIME_BONUS_MIN = 60, TIME_BONUS_MAX = 160;   
+const TIME_BONUS_MIN = 20, TIME_BONUS_MAX = 120;   
 const BUTTON_EVERY_MIN = 5, BUTTON_EVERY_MAX = 10; 
 
 const LONG_ROOM_CHANCE = 0.25;                     
@@ -114,7 +114,7 @@ const MAZE_COLS = 6, MAZE_ROWS_MIN = 5, MAZE_ROWS_MAX = 8, MAZE_CELL = 3, MAZE_L
 
 const CUBICLE_CHANCE = 0.4;                        
 const CROWBAR_CHANCE = 0.25;                       
-const CROWBAR_USES = 3;                            
+const CROWBAR_USES = 1;                            
 const BANDAGE_HEAL = 30;
 
 const ROOM_H = 3.5;
@@ -665,15 +665,15 @@ function spawnNext() {
     fakeDoor: Math.random() < 0.3,
     light: Math.random() < 0.4
   };
-  if (id === nextMazeId - 1) {            // комната перед лабиринтом: тут лежит бумажка
+  if (id === nextMazeId - 1) {            
     opts.paper = true;
     opts.doorX = (Math.random() < 0.5 ? -1 : 1) * MAZE_CELL / 2;
   }
-  if (id === nextMazeId) {                // сам лабиринт
+  if (id === nextMazeId) {                
     opts.maze = true; opts.locked = false; opts.fakeDoor = false; opts.light = false;
     nextMazeId = id + randInt(MAZE_EVERY_MIN, MAZE_EVERY_MAX);
     if (nextButtonId <= id) nextButtonId = id + 1;
-  } else if (id === nextButtonId) {       // кнопка времени
+  } else if (id === nextButtonId) {       
     opts.button = true;
     nextButtonId = id + randInt(BUTTON_EVERY_MIN, BUTTON_EVERY_MAX);
   }
@@ -806,7 +806,7 @@ function setMap(maze) {
 
 function pickUp(r, item) {
   if ((item.type === 'key' || (item.type === 'crowbar' && !inventory.includes('crowbar'))) && inventory.length >= INV_SLOTS) {
-    showMsg('Инвентарь полон');
+    showMsg(' ');
     return;
   }
   if (item.type === 'key') {
@@ -814,15 +814,15 @@ function pickUp(r, item) {
   } else if (item.type === 'crowbar') {
     if (!inventory.includes('crowbar')) inventory.push('crowbar');
     crowbarUses += CROWBAR_USES;
-    showMsg('Лом: можно сломать ящиков — ' + crowbarUses);
+    showMsg(' ' + crowbarUses);
   } else if (item.type === 'paper') {
     const next = rooms[currentRoomIndex + 1];
     if (next && next.maze) setMap(next.maze);
-    showMsg('Карта лабиринта');
+    showMsg(' );
   } else if (item.type === 'bandage') {
     hp = Math.min(100, hp + BANDAGE_HEAL);
     updateHP();
-    showMsg('+' + BANDAGE_HEAL + ' HP');
+    showMsg('+' + BANDAGE_HEAL);
   }
   updateInv();
   r.group.remove(item.sprite);
@@ -837,13 +837,13 @@ function pressButton(r) {
   b.mat.color.set(0x555555);
   const bonus = Math.round(rand(TIME_BONUS_MIN, TIME_BONUS_MAX));
   timeLeft += bonus;
-  showMsg('+' + bonus + ' сек');
+  showMsg('+' + bonus );
   playSound(SFX.button);
 }
 
 function breakCrate(r) {
   if (!inventory.includes('crowbar')) {
-    showMsg('Нужен лом');
+    showMsg(' ');
     playSound(SFX.nope);
     return;
   }
@@ -852,7 +852,7 @@ function breakCrate(r) {
   if (crowbarUses <= 0) {
     crowbarUses = 0;
     inventory.splice(inventory.indexOf('crowbar'), 1);
-    showMsg('Лом сломался');
+    showMsg(' ');
   }
   r.group.remove(c.mesh);
   r.colliders.splice(r.colliders.indexOf(c.collider), 1);
