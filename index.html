@@ -70,9 +70,6 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-// =====================================================================
-//  ВСЕ ТЕКСТУРЫ, КАРТИНКИ И ЗВУКИ — ТУТ. Меняй названия только здесь.
-// =====================================================================
 const TEX = {
   floor: 'metal.jpeg',
   wall: 'wood.jpeg',
@@ -81,14 +78,13 @@ const TEX = {
   key: 'key.jpeg',
   eye: 'eye.jpeg',
   flashlight: 'Flashlight.jpeg',
-  box: 'box.jpeg',          // ящик (на всех сторонах куба)
-  button: 'button.jpeg',    // кнопка добавления времени
-  crowbar: 'Lom.png',       // лом
-  bandage: 'bint.png',      // бинт
-  paper: 'paper.png'        // бумажка с картой (если файла нет — нарисуется сама)
+  box: 'box.jpeg',          
+  button: 'button.jpeg',    
+  crowbar: 'Lom.png',       
+  bandage: 'bint.png',      
+  paper: 'paper.png'        
 };
-// Картины на стенах — файлы из папки image (добавляй/меняй названия тут).
-// Если файла нет, картина просто не появится.
+
 const PAINT_DIR = 'image/';
 const PAINTINGS = [
   '1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg'
@@ -96,30 +92,29 @@ const PAINTINGS = [
 
 const SFX = {
   nope: 'nope.mp3', open: 'open.mp3', close: 'close.mp3', it: 'it.mp3', void: 'vod.mp3',
-  pickup: 'open.mp3',       // подобрал предмет
-  button: 'open.mp3',       // нажал кнопку
-  crate: 'close.mp3'        // сломал ящик
+  pickup: 'open.mp3',      
+  button: 'open.mp3',       
+  crate: 'close.mp3'        
 };
 
-// ---------------- настройки геймплея ----------------
 const RENDER_SCALE = 0.35;
 const MOUSE_SENS = 0.0025;
 const TOUCH_SENS = 0.007;
 const MUSIC_VOL = 0.9;
 
 const START_TIME = 120;
-const TIME_BONUS_MIN = 30, TIME_BONUS_MAX = 160;   // секунд за нажатие кнопки
-const BUTTON_EVERY_MIN = 5, BUTTON_EVERY_MAX = 10; // кнопка раз в N комнат
+const TIME_BONUS_MIN = 30, TIME_BONUS_MAX = 160;   
+const BUTTON_EVERY_MIN = 5, BUTTON_EVERY_MAX = 10; 
 
-const LONG_ROOM_CHANCE = 0.25;                     // шанс длинной комнаты
-const LONG_ROOM_MIN = 16, LONG_ROOM_MAX = 28;      // длина длинной комнаты
+const LONG_ROOM_CHANCE = 0.25;                     
+const LONG_ROOM_MIN = 16, LONG_ROOM_MAX = 28;      
 
-const MAZE_EVERY_MIN = 8, MAZE_EVERY_MAX = 12;     // лабиринт раз в N комнат
+const MAZE_EVERY_MIN = 8, MAZE_EVERY_MAX = 12;     
 const MAZE_COLS = 6, MAZE_ROWS_MIN = 5, MAZE_ROWS_MAX = 8, MAZE_CELL = 3, MAZE_LOOPS = 5;
 
-const CUBICLE_CHANCE = 0.4;                        // шанс комнатки с ящиком
-const CROWBAR_CHANCE = 0.25;                       // шанс лома на полу
-const CROWBAR_USES = 3;                            // сколько ящиков ломает лом
+const CUBICLE_CHANCE = 0.4;                        
+const CROWBAR_CHANCE = 0.25;                       
+const CROWBAR_USES = 3;                            
 const BANDAGE_HEAL = 30;
 
 const ROOM_H = 3.5;
@@ -435,8 +430,7 @@ function makeFakeDoor(room) {
   room.group.add(mesh);
   return { x, z, side, used: false };
 }
-
-// ---------- картины ----------
+ 
 const paintCache = new Map();
 function getPainting(url, cb) {
   let e = paintCache.get(url);
@@ -493,7 +487,7 @@ function addPaintings(room) {
   }
 }
 
-// ---------- кнопка времени ----------
+
 function addButton(room) {
   for (let t = 0; t < 12; t++) {
     const side = Math.random() < 0.5 ? -1 : 1;
@@ -517,7 +511,7 @@ function addButton(room) {
   }
 }
 
-// ---------- комнатка внутри комнаты с ящиком ----------
+
 function addCubicle(room, mats) {
   const cs = 3.2, t = 0.12, ch = 2.6, gap = 1.4;
   const half = room.width / 2;
@@ -548,7 +542,6 @@ function addCubicle(room, mats) {
   room.crate = { x: cx, z: cz2, mesh, collider };
 }
 
-// ---------- лабиринт ----------
 function buildMaze(room, mats, entryDoorX) {
   const cols = MAZE_COLS, cell = MAZE_CELL;
   const rows = Math.round(room.depth / cell);
