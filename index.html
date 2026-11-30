@@ -814,13 +814,13 @@ function pickUp(r, item) {
   } else if (item.type === 'crowbar') {
     if (!inventory.includes('crowbar')) inventory.push('crowbar');
     crowbarUses += CROWBAR_USES;
-    showMsg(' ' + crowbarUses);
+    showMsg('+' + crowbarUses + 'scrap');
   } else if (item.type === 'paper') {
     const next = rooms[currentRoomIndex + 1];
     if (next && next.maze) setMap(next.maze);
-    showMsg(' );
+    showMsg('???' );
   } else if (item.type === 'bandage') {
-    hp = Math.min(100, hp + BANDAGE_HEAL);
+    hp = Math.min(100, hp + BANDAGE_HEAL 'health');
     updateHP();
     showMsg('+' + BANDAGE_HEAL);
   }
@@ -852,7 +852,7 @@ function breakCrate(r) {
   if (crowbarUses <= 0) {
     crowbarUses = 0;
     inventory.splice(inventory.indexOf('crowbar'), 1);
-    showMsg(' ');
+    showMsg('???');
   }
   r.group.remove(c.mesh);
   r.colliders.splice(r.colliders.indexOf(c.collider), 1);
